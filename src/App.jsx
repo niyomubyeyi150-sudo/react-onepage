@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import Footer from "./component/Footer";
@@ -6,6 +7,7 @@ import Navigation from "./component/Navigation";
 import Courses from "./component/Course";
 import Testimony from "./component/Testimony";
 import Newsletter from "./component/NewsLetter";
+import ToggleDemo from "./component/ToggleDemo";
 
 import {
   navigation,
@@ -17,8 +19,6 @@ import {
   signupContent,
   footerContent,
 } from "./component/data";
-// import Study from './component/Study';
-// import Test from './component/Test';
 
 export default function App() {
   // State remembers values between renders. Props pass values down to children.
@@ -44,8 +44,8 @@ export default function App() {
   }
 
   function handleSubscribe(event) {
-    event.preventDefault(); // Keep the form from reloading the page.
-    setIsSubscribed(true); // Local demo only: no backend or email service.
+    event.preventDefault();
+    setIsSubscribed(true);
     setEmail("");
   }
 
@@ -54,6 +54,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+
       <Navigation
         brand={footerContent.brand}
         items={navigation}
@@ -62,8 +63,30 @@ export default function App() {
         onNavigate={() => setIsMenuOpen(false)}
         savedCount={savedIds.length}
       />
+
       <main id="main-content">
         <Hero content={hero} stats={stats} />
+
+        {/* Custom Hooks Toolkit */}
+        <section className="mx-auto max-w-7xl px-6 py-12">
+          <div className="mb-8">
+            <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
+              React Practice
+            </p>
+
+            <h1 className="mt-2 text-3xl font-bold text-stone-900">
+              Build Your Hooks Toolkit
+            </h1>
+
+            <p className="mt-3 max-w-2xl text-stone-600">
+              Explore reusable React custom Hooks through practical,
+              interactive demonstrations.
+            </p>
+          </div>
+
+          <ToggleDemo />
+        </section>
+
         <Courses
           courses={courses}
           categories={categories}
@@ -72,11 +95,13 @@ export default function App() {
           savedIds={savedIds}
           onSave={handleSave}
         />
+
         <Testimony
           testimonials={testimonials}
           activeIndex={activeTestimony}
           onChange={setActiveTestimony}
         />
+
         <Newsletter
           content={signupContent}
           email={email}
@@ -84,9 +109,8 @@ export default function App() {
           isSubscribed={isSubscribed}
           onSubmit={handleSubscribe}
         />
-        {/* <Study  />
-        <Test /> */}
       </main>
+
       <Footer
         content={footerContent}
         links={navigation}
