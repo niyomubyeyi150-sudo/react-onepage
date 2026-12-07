@@ -1,23 +1,177 @@
-<<<<<<< HEAD
-# React + Vite
+# HookLab — React Custom Hooks Toolkit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+HookLab is a personal productivity workspace built with React, Vite, and Tailwind CSS. It demonstrates how React Hooks can be used to create reusable functionality and interactive features in a real application.
 
-Currently, two official plugins are available:
+This project was developed as part of the **SheCanCode React Hooks — In-Class Activity 16: Build Your Hooks Toolkit**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Overview
 
-## React Compiler
+HookLab brings together eight custom React Hooks to power a functional workspace.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+The application allows users to:
+- Enable and disable focus mode.
+- Create, edit, search, and delete notes.
+- Search notes using debounced input.
+- Automatically save workspace information in local storage.
+- Monitor browser window dimensions.
+- Check internet connection status.
+- Use keyboard shortcuts to control the interface.
+- Close the Quick Search popup by clicking outside it.
+- Update the browser tab title dynamically.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Technologies Used
 
-## Expanding the ESLint configuration
+- **React** — Building reusable UI components.
+- **Vite** — Development server and build tool.
+- **Tailwind CSS** — Responsive styling and layout.
+- **JavaScript** — Application logic and custom Hooks.
+- **Lucide React** — Interface icons.
+- **Browser APIs** — Local Storage, window events, keyboard events, and online/offline events.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# react-onepage
->>>>>>> 2773c1395c3a0ac1c2d88d604827fe09f59f6cf3
+No backend or external UI component library is required.
+
+## Project Structure
+
+```text
+src/
+├── assets/
+├── component/
+│   ├── Footer.jsx
+│   ├── Navigation.jsx
+│   ├── ToggleDemo.jsx
+│   ├── DebounceDemo.jsx
+│   ├── DocumentTitleDemo.jsx
+│   ├── LocalStorageDemo.jsx
+│   └── WindowSizeDemo.jsx
+├── hooks/
+│   ├── useToggle.js
+│   ├── useDebounce.js
+│   ├── useDocumentTitle.js
+│   ├── useLocalStorage.js
+│   ├── useWindowSize.js
+│   ├── useOnlineStatus.js
+│   ├── useKeyPress.js
+│   └── useClickOutside.js
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+## Understanding the Fundamentals
+
+- **Component:** A reusable piece of a React user interface that returns JSX.
+- **Plain function:** A JavaScript function that performs a task and can return a value.
+- **Custom Hook:** A reusable JavaScript function whose name starts with `use` and allows components to share React Hook logic.
+
+## The Eight Custom Hooks
+
+| Hook | Purpose | Application Usage |
+|---|---|---|
+| `useToggle` | Manages a boolean value. | Enables and disables focus mode. |
+| `useDebounce` | Delays updates until the user stops changing a value. | Makes note searching less frequent while typing. |
+| `useDocumentTitle` | Updates the browser tab title. | Displays the workspace name in the browser tab. |
+| `useLocalStorage` | Saves and retrieves data from browser storage. | Persists workspace information and notes after refresh. |
+| `useWindowSize` | Tracks browser window dimensions. | Displays the current window width and height. |
+| `useOnlineStatus` | Tracks internet connection status. | Displays Online or Offline status. |
+| `useKeyPress` | Tracks keyboard key press and release events. | Supports keyboard shortcuts and Escape functionality. |
+| `useClickOutside` | Detects clicks outside a referenced element. | Closes the Quick Search popup when clicking outside. |
+
+## Assignment Requirements
+
+### Part A — Hook Foundations
+- Created the `src/hooks` directory.
+- Explained components, plain functions, and custom Hooks.
+
+### Part B — Basic Custom Hooks
+- Implemented `useToggle`.
+- Implemented `useDebounce`.
+- Implemented `useDocumentTitle`.
+- Integrated the Hooks into the workspace.
+
+### Part C — Browser and Storage Hooks
+- Implemented `useLocalStorage`.
+- Implemented `useWindowSize`.
+- Implemented `useOnlineStatus`.
+- Checked saved notes after refreshing.
+- Tested window resizing and offline/online status.
+
+### Part D — Interaction Hooks
+- Implemented `useKeyPress` with keydown and keyup event handling.
+- Implemented `useClickOutside` using a React ref.
+- Integrated keyboard shortcuts and outside-click handling into the workspace.
+
+### Part E — Quality Checks
+- Added event listener cleanup using `removeEventListener`.
+- Added timer cleanup using `clearTimeout`.
+- Used descriptive Hook names.
+- Included dependency arrays in Effects.
+- Built the application successfully.
+- Checked the responsive interface.
+
+### Part F — Explaining a Hook
+A custom Hook can be explained by describing:
+1. **Inputs:** The values or arguments passed into the Hook.
+2. **Return value:** The data or functions returned to the component.
+3. **State:** The information managed by `useState`, when needed.
+4. **Effect:** The side effect performed using `useEffect`, when needed.
+5. **Cleanup:** The function that removes listeners or clears timers when needed.
+
+## Testing
+
+The following checks were performed during development:
+
+| Feature | Result |
+|---|---|
+| Application build (`npm run build`) | Successful |
+| Application launch (`npm run dev`) | Successful |
+| Note persistence after refresh | Passed |
+| Window resize updates | Passed |
+| Offline status detection | Passed |
+| Online status restoration | Passed |
+| Escape keyboard shortcut | Passed |
+
+The Quick Search inside/outside click behavior and mobile responsiveness should also be checked during the final review.
+
+## Installation and Setup
+
+Clone the repository and open the project directory:
+
+```bash
+git clone <https://github.com/niyomubyeyi150-sudo/react-onepage.git>
+cd react-onepage
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+## Learning Outcomes
+
+Through this activity, I practised:
+
+- Creating reusable custom Hooks.
+- Managing component state with `useState`.
+- Handling side effects with `useEffect`.
+- Cleaning up event listeners and timers.
+- Using React refs to detect outside clicks.
+- Working with browser APIs.
+- Persisting application data with local storage.
+- Building interactive and responsive React interfaces.
+
+## Conclusion
+
+HookLab demonstrates how custom React Hooks make application logic reusable, organized, and easier to maintain. Instead of using Hooks only in isolated examples, this project applies all eight Hooks to features within one functional productivity workspace.
